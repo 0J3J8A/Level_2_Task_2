@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App | Task Manager</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header / Navigation -->
+        <header class="header">
+            <h1> TaskMaster</h1>
+            <p>Create, manage, and track your to-do lists</p>
+            <div class="header-buttons">
+                <button id="newListBtn" class="btn btn-primary"> Create New List</button>
+                <button id="loadListBtn" class="btn btn-secondary"> Load Previous List</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Form Section: Create New List -->
+            <section id="createListSection" class="create-section">
+                <h2> Create New To-Do List</h2>
+                <form id="createListForm">
+                    <div class="form-group">
+                        <label for="listName">List Name *</label>
+                        <input type="text" id="listName" name="listName" required placeholder="e.g., Spring Cleaning, Work Tasks, Shopping">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" name="startDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" name="endDate">
+                            <small>or check "Indefinite" below</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="indefiniteCheckbox"> 
+                            Indefinite (no end date)
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskInput">Add Tasks</label>
+                        <div class="task-input-group">
+                            <input type="text" id="taskInput" placeholder="Enter a task...">
+                            <button type="button" id="addTaskBtn" class="btn btn-small">+ Add Task</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tasks-preview">
+                        <h3>Tasks to complete:</h3>
+                        <ul id="tasksList"></ul>
+                        <p class="empty-tasks" id="emptyTasksMsg">No tasks added yet. Click "Add Task" to add items.</p>
+                    </div>
+                    
+                    <button type="submit" id="createListSubmit" class="btn btn-success"> Create List</button>
+                </form>
+            </section>
+
+            <!-- Active List Display Section -->
+            <section id="activeListSection" class="active-list-section" style="display: none;">
+                <div class="list-header">
+                    <h2 id="activeListName"></h2>
+                    <div class="list-dates" id="activeListDates"></div>
+                    <button id="backToCreateBtn" class="btn btn-secondary">← Back to Create New List</button>
+                </div>
+                
+                <div class="tasks-container">
+                    <h3> Tasks</h3>
+                    <ul id="activeTasksList" class="tasks-list"></ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Load Previous List Modal -->
+        <div id="loadModal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h2> Load Previous List</h2>
+                <div id="savedListsContainer" class="saved-lists"></div>
+                <p class="modal-note">Click on any list to load it</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script/script.js"></script>
+</body>
+</html>
